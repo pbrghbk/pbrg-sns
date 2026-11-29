@@ -11,6 +11,9 @@ def load(name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(wk, name + ".py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 ig, nv = load("content_ig"), load("content_naver")
+import json
+_cp = os.path.join(wk, "photo_credits_official.json")
+CREDITS = json.load(open(_cp, encoding="utf-8")) if os.path.exists(_cp) else {}
 
 def thumb(path, w=432):
     im = Image.open(path).convert("RGB"); im = im.resize((w, int(w * im.height / im.width)), Image.LANCZOS)
@@ -59,6 +62,10 @@ def ig_section(p):
         extra += f"<p class=meta><b>캐릭터 고정</b> {html.escape(p['character'])}</p>"
     if p.get("fact_check"):
         extra += f"<p class='meta warnbox'><b>사실 확인</b> {html.escape(p['fact_check'])}</p>"
+    if p["id"] in CREDITS:
+        extra += "<p class=meta><b>이미지 출처</b> " + " · ".join(f'{c["card"]}장 <a href="{html.escape(c["source_url"])}">{html.escape(c["photographer"])}</a>' for c in CREDITS[p["id"]]) + " (Unsplash License) · 6장 펫브릿지 자체 사진</p>"
+    elif p["id"].startswith("F"):
+        extra += "<p class=meta><b>이미지 출처</b> 1–5장 Canva AI 생성 오리지널 일러스트(생성분만) · 6장 펫브릿지 자체 사진으로 만든 고정 마무리 카드</p>"
     return f"""
 <article class="post" id="{p['id']}">
   <header><span class="chip {'off' if p['id'][0]=='O' else 'fw'}">{html.escape(p['account'])}</span>
@@ -141,9 +148,9 @@ page = f"""<title>PBRG 주간 콘텐츠 11.30–12.06</title>
 <section class="top">
   <p class="eyebrow">PBRG 주간 콘텐츠 · v1 · 승인 대기</p>
   <h1>11월 30일(월) – 12월 6일(일) 발행분 24건</h1>
-  <p class="lede">원고와 카드 레이아웃은 24건 모두 완성했습니다. <b>이미지는 페어웰 F1의 1–3장만 들어갔습니다.</b> 나머지 카드는 실제 문구와 공식 흰색 로고, 타이포그래피가 들어간 상태이고, 사진·일러스트 자리는 검토용 배경으로 표시했습니다.</p>
+  <p class="lede">원고와 카드 레이아웃은 24건 모두 완성했습니다. <b>오피셜 7건은 실사진까지 들어간 완성본입니다. 페어웰은 F1의 1–3장만 일러스트가 들어갔습니다.</b> 나머지 카드는 실제 문구와 공식 흰색 로고, 타이포그래피가 들어간 상태이고, 사진·일러스트 자리는 검토용 배경으로 표시했습니다.</p>
   <div class="status">
-    <div><b>오피셜</b><span>원고 7/7 · 카드 레이아웃 42/42 · 실사진 0/35 · 마무리 카드 7/7(자체 사진)</span></div>
+    <div><b>오피셜</b><span>원고 7/7 · 카드 42/42 완성 · 실사진 35/35(Unsplash) · 마무리 카드 7/7(자체 사진)</span></div>
     <div><b>페어웰</b><span>원고 7/7 · 카드 레이아웃 35/35 · 일러스트 3/35 · 고정 마무리 카드 7/7</span></div>
     <div><b>네이버</b><span>원고 10/10 · 글자 수 범위 10/10 충족 · 자체 사진 6곳 배치</span></div>
   </div>
@@ -152,7 +159,7 @@ page = f"""<title>PBRG 주간 콘텐츠 11.30–12.06</title>
 <section class="block" id="blockers">
   <h2>발행 전에 해결할 것</h2>
   <ol class="todo">
-    <li><b>일러스트 생성 한도</b> — Canva 생성→원본 다운로드 경로는 확인했고 F1 1–3장을 완성했습니다. 이후 Canva 계정의 AI 이미지 생성 크레딧이 소진되어(quota_exceeded) 나머지 32장을 만들지 못했습니다. 크레딧이 충전되거나 유료 플랜 결정이 나면 같은 방식으로 이어서 제작합니다(결제는 대표 결정 사항).</li><li><b>오피셜 실사진</b> — Pexels·Unsplash 접속은 허용됐지만 검색에 API 키가 필요합니다. 환경 설정의 네트워크 비밀값에 api.pexels.com 키를 저장해 주시면 바로 진행합니다.</li>
+    <li><b>일러스트 생성 한도</b> — Canva 생성→원본 다운로드 경로는 확인했고 F1 1–3장을 완성했습니다. 이후 Canva 계정의 AI 이미지 생성 크레딧이 소진되어(quota_exceeded) 나머지 32장을 만들지 못했습니다. 크레딧이 충전되거나 유료 플랜 결정이 나면 같은 방식으로 이어서 제작합니다(결제는 대표 결정 사항).</li><li><b>오피셜 실사진</b> — Unsplash에서 35장을 골라 넣었습니다. 모두 Unsplash License(상업 이용·편집 가능, 표기 의무 없음)이며 Unsplash+ 유료 사진은 제외했습니다. 작가·원본 링크는 각 게시물 아래와 photo_credits_official.json에 기록했습니다.</li>
     <li><b>페어웰 고정 마무리 카드(신규 제작본)</b> — 대표 지시(11.29)에 따라 제공 사진 중 펫브릿지 사인 월 사진으로 새로 만들었습니다. 고정 문구·공식 로고·주소·전화·24시간 상담만 넣었습니다. 이번 주 승인 시 이 파일을 고정 카드로 사용합니다.</li>
     <li><b>사실 확인</b> — 장례 절차·유골함·동반 방문 내용은 Drive의 내부 FAQ(2026년 6월)와 전화응대 매뉴얼을 근거로 썼습니다. 지금도 같은지 각 원고의 ‘사실 확인’ 항목을 봐 주세요. 금액은 원고에 넣지 않았습니다.</li>
     <li><b>발행 도구</b> — 페어웰: Windsor.ai 연결됨(게시·댓글 가능, 예약 기능 없음 → 발행 시각 예약 작업으로 게시). 오피셜: Windsor.ai에 같은 방식으로 추가 연결 가능(대표 로그인 1회 필요). 네이버: 글쓰기 API가 2020년 5월 종료되어 로그인된 브라우저로만 등록 가능 — 대표 PC 연결 또는 원고 복사 등록 필요.</li>
