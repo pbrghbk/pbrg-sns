@@ -49,7 +49,7 @@ schedule = "\n".join(rows)
 # ── 인스타그램
 def ig_section(p):
     folder = os.path.join(wk, "cards", f"{p['date']}_{p['id']}")
-    imgs = "".join(f'<figure><img loading="lazy" src="{thumb(os.path.join(folder, f"card-0{n}.jpg"))}" alt="{p["id"]} {n}장"><figcaption>{n}</figcaption></figure>' for n in range(1, 7))
+    imgs = "".join(f'<figure><img loading="lazy" src="{thumb(os.path.join(folder, f"card-0{n}.jpg"))}" alt="{p["id"]} {n}장"></figure>' for n in range(1, 7))
     texts = [f"<li><b>1장</b> {hl(' / '.join(p['title']))}</li>"] + \
             [f"<li><b>{i+2}장</b> {hl(t)}</li>" for i, t in enumerate(p["cards"])]
     closing = ("<li><b>6장</b> 마무리 카드 제안안: “함께 사는 오늘을 더 다정하게.” 펫브릿지 (승인본 없음)</li>"
