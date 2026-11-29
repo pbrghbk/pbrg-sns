@@ -71,3 +71,4 @@ table.sched{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
 .nconsult p{margin:0 0 6px}
 footer{font-size:13px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nphoto{display:block;width:100%;border-radius:4px;margin:16px 0}
