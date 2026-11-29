@@ -93,7 +93,7 @@ def naver_body(body):
         if not b: continue
         m = re.match(r"\{\{IMG:\s*(.+?)\s*\|\s*(.+?)\}\}", b)
         if m:
-            fm = re.search(r"assets/photos/\S+\.jpg", m.group(2))
+            fm = re.search(r"(?:assets/photos|weekly/\S+?/naver_images)/\S+?\.jpg", m.group(2))
             if fm and os.path.exists(os.path.join(ROOT, fm.group(0))):
                 out.append(f'<img class="nphoto" loading="lazy" src="{thumb(os.path.join(ROOT, fm.group(0)), 680)}" alt="{html.escape(m.group(1))}">'); continue
             out.append(f'<div class="nimg"><span>사진 자리</span><b>{html.escape(m.group(1))}</b><em>{html.escape(m.group(2))}</em></div>'); continue
@@ -124,7 +124,7 @@ def nv_section(p):
     <div><dt>공백 제외</dt><dd>{s['no_space']:,}자 <small class="{'ok' if ok else 'warn'}">{lo:,}–{hi:,} {'✓' if ok else '범위 밖'}</small></dd></div>
     <div><dt>공백 포함</dt><dd>{s['with_space']:,}자</dd></div>
     <div><dt>키워드</dt><dd>제목 {s['kw_title']} · 본문 {s['kw_body']}</dd></div>
-    <div><dt>사진 위치</dt><dd>{s['images']}곳 · 자체 사진 {p['body'].count('assets/photos/')}</dd></div>
+    <div><dt>사진 위치</dt><dd>{s['images']}곳 · 자체 {p['body'].count('assets/photos/')} · Unsplash {p['body'].count('naver_images/')}</dd></div>
     <div><dt>하이라이트</dt><dd>{s['highlights']}곳</dd></div>
   </dl>
   <p class="meta warnbox"><b>사실 확인</b> {html.escape(p['fact_check'])}</p>
@@ -148,11 +148,11 @@ page = f"""<title>PBRG 주간 콘텐츠 11.30–12.06</title>
 <section class="top">
   <p class="eyebrow">PBRG 주간 콘텐츠 · v1 · 승인 대기</p>
   <h1>11월 30일(월) – 12월 6일(일) 발행분 24건</h1>
-  <p class="lede">원고와 카드 레이아웃은 24건 모두 완성했습니다. <b>인스타그램 14건 84장이 이미지까지 모두 들어간 완성본입니다.</b> 네이버 10편은 원고 완성, 자체 사진 6곳 배치 상태이며 나머지 사진 자리는 표시해 두었습니다.</p>
+  <p class="lede">원고와 카드 레이아웃은 24건 모두 완성했습니다. <b>인스타그램 14건 84장이 이미지까지 모두 들어간 완성본입니다.</b> 네이버 10편은 원고 완성, 사진 46/46 배치(자체 6 · Unsplash 40) 상태이며 나머지 사진 자리는 표시해 두었습니다.</p>
   <div class="status">
     <div><b>오피셜</b><span>원고 7/7 · 카드 42/42 완성 · 실사진 35/35(Unsplash) · 마무리 카드 7/7(자체 사진)</span></div>
     <div><b>페어웰</b><span>원고 7/7 · 카드 42/42 완성 · 오리지널 일러스트 35/35 · 고정 마무리 카드 7/7</span></div>
-    <div><b>네이버</b><span>원고 10/10 · 글자 수 범위 10/10 충족 · 자체 사진 6곳 배치</span></div>
+    <div><b>네이버</b><span>원고 10/10 · 글자 수 범위 10/10 충족 · 사진 46/46 배치(자체 6 · Unsplash 40)</span></div>
   </div>
 </section>
 
