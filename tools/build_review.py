@@ -42,8 +42,8 @@ for d in DAYS:
     rows.append(f"<tr><th>{d[5:].replace('-', '.')} ({DOW[d]})</th>"
                 f"<td>{link(base, base['title'])}<small>09:00</small></td>"
                 f"<td>{link(add, add['title']) + '<small>18:00</small>' if add else '<span class=muted>—</span>'}</td>"
-                f"<td>{link(o, ' '.join(o['title']).replace('[[','').replace(']]',''))}<small>19:00</small></td>"
-                f"<td>{link(f, ' '.join(f['title']).replace('[[','').replace(']]',''))}<small>19:00 · {f.get('type','')}</small></td></tr>")
+                f"<td>{link(o, ' '.join(o['title']).replace('[[','').replace(']]',''))}<small>08:30</small></td>"
+                f"<td>{link(f, ' '.join(f['title']).replace('[[','').replace(']]',''))}<small>08:30 · {f.get('type','')}</small></td></tr>")
 schedule = "\n".join(rows)
 
 # ── 인스타그램
@@ -173,7 +173,7 @@ page = f"""<title>PBRG 주간 콘텐츠 11.30–12.06</title>
     <li>도달 상위 2건은 모두 정보형: 11.12 추모용품 질문 정리(도달 80, 공유 3), 11.11 장례 날 가져갈 물건(도달 60, 프로필 방문 7, 팔로우 2).</li>
     <li>감성형·이름 각인·액자 주제는 도달 26–44, 저장 0. 저장은 9건 합계 2회.</li>
     <li>반영: 이번 주 페어웰은 정보형 5 + 감성형 2로 구성하고, 정보형은 실제 절차(사진 6장, 진행 순서, 유골함 보관 기간)처럼 보호자가 바로 쓰는 내용으로 잡았습니다.</li>
-    <li>발행 시각이 매번 달랐습니다(09:22–23:41 KST). 이번 주는 19:00으로 고정해 시간대 비교 기준을 만듭니다. 오피셜·네이버 성과 데이터는 이 환경에서 조회할 수 없었습니다.</li>
+    <li>발행 시각이 매번 달랐습니다(09:22–23:41 KST). 오전 게시물이 평균 도달이 약간 높아(45 vs 40) 대표 결정으로 이번 주는 08:30으로 고정해 비교합니다. 오피셜·네이버 성과 데이터는 이 환경에서 조회할 수 없었습니다.</li>
   </ul>
 </section>
 
