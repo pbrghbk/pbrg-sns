@@ -14,9 +14,13 @@
 | 분위기 | 포근함·따뜻함 | 조용함, 그리움, 말 없는 먹먹함 |
 
 ## 생성 프롬프트 공통 꼬리(영문)
-painterly oil-and-gouache illustration with visible soft brushstrokes, muted desaturated palette of sage green, olive, warm beige and soft brown, diffused hazy natural window light, quiet afternoon atmosphere, intimate medium close-up, shallow depth of field with softly blurred background, realistic Korean adult proportions, calm pensive expression, gentle melancholy, no glowing lights, no sparkles, no text, no logos, portrait 4:5
+painterly oil-and-gouache illustration with visible soft brushstrokes and canvas texture (not photorealistic), muted palette of sage green, olive, warm beige and soft brown bathed in warm golden-amber diffused window light, slightly faded vintage tone, quiet afternoon atmosphere, intimate medium close-up, shallow depth of field with softly blurred background, realistic Korean adult proportions, calm pensive expression, gentle melancholy, no glowing lights, no sparkles, no text, no logos, portrait 4:5
 
 ## 지킬 것
 - 하단 40%는 문구가 들어가므로 비교적 단순하고 어둡게(인물·동물은 상단~중앙).
 - 반려동물은 실제 견종·묘종처럼 사실적으로. 떠난 아이를 표현할 때도 유령·빛 연출 금지.
 - 6장 중 5장은 같은 인물·같은 공간으로 연속성 유지.
+
+## 1차 샘플 점검(12/7)
+- 샘플 MAHdC-Zi22c: 분위기·구도는 근접. 다만 기준보다 색이 회색빛으로 차갑고 사진처럼 매끈함 → 프롬프트에 '따뜻한 금빛 확산광, 캔버스 질감, 사진처럼 보이지 않게'를 추가함.
+- 인물은 기준처럼 더 가깝게(상반신 위주), 반려동물이 함께 있는 장면을 우선.
