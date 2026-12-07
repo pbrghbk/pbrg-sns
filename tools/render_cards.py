@@ -159,7 +159,8 @@ def render_post(post, out_dir, img_dir, fonts, idx):
             img = placeholder(kind, brief, fonts, pal); has_img = False
         img = bottom_gradient(img, start=0.38 if n == 1 else 0.30)
         d = ImageDraw.Draw(img)
-        paste_logo(img)
+        if not (n == 6 and kind == "official"):
+            paste_logo(img)
         if n == 1:
             lines = [wrap_runs(parse_runs(t), title_f, W - 2 * MARGIN, d)[0] for t in post["title"]]
             draw_lines(d, lines, title_f, MARGIN, H - 120 - 2 * 118, 118)
@@ -173,7 +174,7 @@ def render_post(post, out_dir, img_dir, fonts, idx):
             cf = ImageFont.truetype(fonts["bold"], 80)
             lines = [wrap_runs(parse_runs(t), cf, W, d)[0] for t in ["함께 사는 오늘을", "더 [[다정하게.]]"]]
             draw_lines(d, lines, cf, MARGIN, H - 140 - 2 * 104 - 70, 104)
-            d.text((MARGIN, H - 150), "펫브릿지", font=ImageFont.truetype(fonts["semibold"], 44), fill=WHITE)
+            paste_logo(img, width=300, y=H - 175)  # 한글 텍스트 대신 로고(상단 로고는 생략)
         p = os.path.join(out_dir, f"card-0{n}.jpg"); img.save(p, quality=90); paths.append(p)
     return paths
 
