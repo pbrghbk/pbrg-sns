@@ -8,7 +8,8 @@
    1,
    2,
    3,
-   4
+   4,
+   5
   ],
   "4": "MAHdA7TRQPM",
   "5": "MAHdBO-7SZc"
@@ -19,7 +20,10 @@
   "3": "MAHdAgzo6oM",
   "downloaded": [
    1,
-   3
+   2,
+   3,
+   4,
+   5
   ],
   "4": "MAHdA6xuFBE",
   "5": "MAHdBZhl2o4"
@@ -29,6 +33,7 @@
   "2": "MAHdAh6Iv4E",
   "downloaded": [
    1,
+   2,
    3
   ],
   "3": "MAHdAtEhr7k",
@@ -105,11 +110,6 @@
  "_thumb_prefix": "/root/.claude/projects/-home-user-pbrg-sns/84205975-1bd1-5afb-8ae4-431d5476d2d3/tool-results/mcp-Canva-blob-",
  "_plan": "생성 완료분은 다중 페이지 디자인 1개(최대 10장)로 묶어 export 후 썸네일 유사도로 매칭(순서 섞여도 OK)",
  "_todo_download": [
-  "F1-5:MAHdBO-7SZc",
-  "F2-2:MAHdAomukSg",
-  "F2-4:MAHdA6xuFBE",
-  "F2-5:MAHdBZhl2o4",
-  "F3-2:MAHdAh6Iv4E",
   "F3-4:MAHdA4Oh9jw",
   "F3-5:MAHdBcdUutc",
   "F4-1:MAHdAmLTDmU",
