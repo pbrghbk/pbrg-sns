@@ -5,7 +5,10 @@
   "2": "MAHdAjhe2r0",
   "3": "MAHdAkc6DVc",
   "downloaded": [
-   1
+   1,
+   2,
+   3,
+   4
   ],
   "4": "MAHdA7TRQPM",
   "5": "MAHdBO-7SZc"
@@ -15,7 +18,8 @@
   "2": "MAHdAomukSg",
   "3": "MAHdAgzo6oM",
   "downloaded": [
-   1
+   1,
+   3
   ],
   "4": "MAHdA6xuFBE",
   "5": "MAHdBZhl2o4"
@@ -24,7 +28,8 @@
   "1": "MAHdAvYZaj8",
   "2": "MAHdAh6Iv4E",
   "downloaded": [
-   1
+   1,
+   3
   ],
   "3": "MAHdAtEhr7k",
   "4": "MAHdA4Oh9jw",
@@ -100,16 +105,11 @@
  "_thumb_prefix": "/root/.claude/projects/-home-user-pbrg-sns/84205975-1bd1-5afb-8ae4-431d5476d2d3/tool-results/mcp-Canva-blob-",
  "_plan": "생성 완료분은 다중 페이지 디자인 1개(최대 10장)로 묶어 export 후 썸네일 유사도로 매칭(순서 섞여도 OK)",
  "_todo_download": [
-  "F1-2:MAHdAjhe2r0",
-  "F1-3:MAHdAkc6DVc",
-  "F1-4:MAHdA7TRQPM",
   "F1-5:MAHdBO-7SZc",
   "F2-2:MAHdAomukSg",
-  "F2-3:MAHdAgzo6oM",
   "F2-4:MAHdA6xuFBE",
   "F2-5:MAHdBZhl2o4",
   "F3-2:MAHdAh6Iv4E",
-  "F3-3:MAHdAtEhr7k",
   "F3-4:MAHdA4Oh9jw",
   "F3-5:MAHdBcdUutc",
   "F4-1:MAHdAmLTDmU",
@@ -132,5 +132,6 @@
   "F7-3:MAHdA9XUXUw",
   "F7-4:MAHdBMlzuBU",
   "F7-5:MAHdBrDfTDw"
- ]
+ ],
+ "_note2": "다중 페이지 디자인은 일부 페이지를 중복/누락함 → 5장 이하로 묶고 결과를 눈으로 확인 후 수동 배정"
 }
