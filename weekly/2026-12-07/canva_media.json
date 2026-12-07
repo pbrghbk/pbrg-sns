@@ -52,7 +52,8 @@
   "1": "MAHdAvGpoMc",
   "2": "MAHdAjFEheA",
   "downloaded": [],
-  "3": "MAHdA9XUXUw"
+  "3": "MAHdA9XUXUw",
+  "4": "MAHdBMlzuBU"
  },
  "_pacing": "Canva 한도: 약 10~12회 호출 후 cooldown. 깨어날 때마다 순차로 몇 건씩 처리",
  "_thumbs": {
@@ -79,7 +80,8 @@
   "MAHdA4Oh9jw": "1796615458572-p3ye5i",
   "MAHdBLD9U1o": "1796616179044-bcik01",
   "MAHdBKQEro4": "1796616897074-8brsrz",
-  "MAHdBCAxoXY": "1796617620342-tu5qxn"
+  "MAHdBCAxoXY": "1796617620342-tu5qxn",
+  "MAHdBMlzuBU": "1796618340620-9rhfav"
  },
  "_thumb_prefix": "/root/.claude/projects/-home-user-pbrg-sns/84205975-1bd1-5afb-8ae4-431d5476d2d3/tool-results/mcp-Canva-blob-",
  "_plan": "생성 완료분은 다중 페이지 디자인 1개(최대 10장)로 묶어 export 후 썸네일 유사도로 매칭(순서 섞여도 OK)"
