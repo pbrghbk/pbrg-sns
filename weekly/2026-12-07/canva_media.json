@@ -27,7 +27,8 @@
  "F4": {
   "1": "MAHdAmLTDmU",
   "2": "MAHdAg2grQM",
-  "downloaded": []
+  "downloaded": [],
+  "3": "MAHdAvqA-nU"
  },
  "F5": {
   "1": "MAHdAtZu9-M",
@@ -44,5 +45,24 @@
   "2": "MAHdAjFEheA",
   "downloaded": []
  },
- "_pacing": "Canva 한도: 약 10~12회 호출 후 cooldown. 깨어날 때마다 순차로 몇 건씩 처리"
+ "_pacing": "Canva 한도: 약 10~12회 호출 후 cooldown. 깨어날 때마다 순차로 몇 건씩 처리",
+ "_thumbs": {
+  "MAHdAjhe2r0": "1796609119977-jbnzi0",
+  "MAHdAomukSg": "1796609120390-vq3uam",
+  "MAHdAh6Iv4E": "1796609121105-0ixg5u",
+  "MAHdAg2grQM": "1796609122144-anufhk",
+  "MAHdAkd2_iI": "1796609122850-7dqshd",
+  "MAHdArablF8": "1796609123543-gaifkj",
+  "MAHdAjFEheA": "1796609123967-f89lo1",
+  "MAHdAkc6DVc": "1796609125049-ayemey",
+  "MAHdAgzo6oM": "1796609125533-evvf68",
+  "MAHdAtEhr7k": "1796610642446-1cabf2",
+  "MAHdAvqA-nU": "1796611126184-r7554k",
+  "MAHdAmLTDmU": "1796609064741-u5b3zf",
+  "MAHdAtZu9-M": "1796609065711-naahf5",
+  "MAHdAjqKpcU": "1796609066628-ou0pkc",
+  "MAHdAvGpoMc": "1796609067316-cwwyz5"
+ },
+ "_thumb_prefix": "/root/.claude/projects/-home-user-pbrg-sns/84205975-1bd1-5afb-8ae4-431d5476d2d3/tool-results/mcp-Canva-blob-",
+ "_plan": "생성 완료분은 다중 페이지 디자인 1개(최대 10장)로 묶어 export 후 썸네일 유사도로 매칭(순서 섞여도 OK)"
 }
