@@ -115,6 +115,15 @@ def bottom_gradient(img, start=0.42, strength=0.86):
     return Image.composite(black, img, grad)
 
 
+def soft_gradient(img, start=0.42, strength=0.86):
+    """페어웰(12/14주~): 하단 그라데이션을 약하게 + 로고가 보이도록 상단을 살짝 어둡게."""
+    img = bottom_gradient(img, start=start + 0.05, strength=0.74)
+    g = Image.new("L", (1, H))
+    for yy in range(H):
+        g.putpixel((0, yy), int(120 * max(0.0, 1 - yy / 260) ** 1.6))
+    return Image.composite(Image.new("RGB", (W, H), (40, 30, 24)), img, g.resize((W, H)))
+
+
 def paste_logo(img, width=250, y=86):
     logo = Image.open(LOGO).convert("RGBA")
     r = width / logo.width
@@ -128,8 +137,11 @@ PALETTES_FAREWELL = [((232, 210, 184), (150, 116, 96)), ((200, 210, 226), (96, 1
                      ((226, 200, 196), (128, 96, 100)), ((212, 222, 200), (100, 112, 92))]
 
 
-def render_post(post, out_dir, img_dir, fonts, idx):
+def render_post(post, out_dir, img_dir, fonts, idx, farewell_fonts=None):
     kind = "official" if post["account"] == "@petbridge_official" else "farewell"
+    soft = kind == "farewell" and farewell_fonts is not None
+    if soft:
+        fonts = farewell_fonts
     pal = (PALETTES_OFFICIAL if kind == "official" else PALETTES_FAREWELL)[idx % 4]
     briefs = post.get("photo_brief") or post.get("scene_brief")
     os.makedirs(out_dir, exist_ok=True)
@@ -157,7 +169,7 @@ def render_post(post, out_dir, img_dir, fonts, idx):
         else:
             brief = briefs[n - 1] if n <= len(briefs) else ("6 마무리 카드 배경: 밝은 반려생활 실사진" if kind == "official" else "")
             img = placeholder(kind, brief, fonts, pal); has_img = False
-        img = bottom_gradient(img, start=0.38 if n == 1 else 0.30)
+        img = (soft_gradient if soft else bottom_gradient)(img, start=0.38 if n == 1 else 0.30)
         d = ImageDraw.Draw(img)
         if not (n == 6 and kind == "official"):
             paste_logo(img)
@@ -197,13 +209,20 @@ if __name__ == "__main__":
     ap.add_argument("week_dir")
     ap.add_argument("--images", default=None)
     ap.add_argument("--fonts", required=True)
+    ap.add_argument("--farewell-font", default=None,
+                    help="gowunbatang: 페어웰 카드에 고운바탕 + 부드러운 그라데이션 적용(12/14주~)")
     a = ap.parse_args()
     fonts = {k: os.path.join(a.fonts, f"Pretendard-{v}.otf") for k, v in
              {"bold": "Bold", "semibold": "SemiBold", "regular": "Regular"}.items()}
+    ffonts = None
+    if a.farewell_font == "gowunbatang":
+        fd = os.path.join(ROOT, "assets/fonts")
+        ffonts = {"bold": os.path.join(fd, "GowunBatang-Bold.ttf"), "semibold": os.path.join(fd, "GowunBatang-Bold.ttf"),
+                  "regular": os.path.join(fd, "GowunBatang-Regular.ttf")}
     c = load_module(os.path.join(a.week_dir, "content_ig.py"), "content_ig")
     img_dir = a.images or os.path.join(a.week_dir, "source_images")
     for i, post in enumerate(c.POSTS):
         out = os.path.join(a.week_dir, "cards", f"{post['date']}_{post['id']}")
-        paths = render_post(post, out, img_dir, fonts, i)
+        paths = render_post(post, out, img_dir, fonts, i, ffonts)
         contact_sheet(paths, os.path.join(out, "overview.jpg"))
         print(post["id"], out)
