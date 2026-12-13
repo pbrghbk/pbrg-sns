@@ -162,6 +162,10 @@ def render_post(post, out_dir, img_dir, fonts, idx):
         if not (n == 6 and kind == "official"):
             paste_logo(img)
         if n == 1:
+            size = 92
+            while size > 60 and max(d.textlength(t.replace("[[", "").replace("]]", ""), font=ImageFont.truetype(fonts["bold"], size)) for t in post["title"]) > W - 2 * MARGIN:
+                size -= 4
+            title_f = ImageFont.truetype(fonts["bold"], size)
             lines = [wrap_runs(parse_runs(t), title_f, W - 2 * MARGIN, d)[0] for t in post["title"]]
             draw_lines(d, lines, title_f, MARGIN, H - 120 - 2 * 118, 118)
         elif n <= 5:
