@@ -11,5 +11,8 @@
   "1": "MAHeQO4aqGk",
   "grid_2_5": "MAHeQyqOL5Y"
  },
- "_note": "2~5번 카드는 2x2 격자 1장 생성 후 DAHdlSp0Msc에서 2160x2700으로 내보내 잘라 사용(생성 한도 대응)"
+ "_note": "2~5번 카드는 2x2 격자 1장 생성 후 DAHdlSp0Msc에서 2160x2700으로 내보내 잘라 사용(생성 한도 대응)",
+ "F4": {
+  "1": "MAHeRACsNd4"
+ }
 }
